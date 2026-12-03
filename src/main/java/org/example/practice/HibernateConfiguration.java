@@ -1,5 +1,7 @@
 package org.example.practice;
 
+import org.example.practice.entity.Profile;
+import org.example.practice.entity.Student;
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,6 +15,7 @@ public class HibernateConfiguration {
 
         configuration
                 .addAnnotatedClass(Student.class)
+                .addAnnotatedClass(Profile.class)
                 .setProperty("hibernate.connection.driver_class", "org.postgresql.Driver")
                 .setProperty("hibernate.connection.url", "jdbc:postgresql://localhost:5432/postgres")
                 .setProperty("hibernate.connection.username", "postgres")

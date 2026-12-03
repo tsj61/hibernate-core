@@ -1,4 +1,4 @@
-package org.example.practice;
+package org.example.practice.entity;
 
 import jakarta.persistence.*;
 
@@ -15,6 +15,9 @@ public class Student {
 
     @Column(name = "student_age")
     private Integer age;
+
+    @OneToOne(mappedBy = "student", cascade = CascadeType.REMOVE)
+    private Profile profile;
 
     public Student() {
     }
@@ -58,5 +61,13 @@ public class Student {
                 ", name='" + name + '\'' +
                 ", age=" + age +
                 '}';
+    }
+
+    public Profile getProfile() {
+        return profile;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
     }
 }

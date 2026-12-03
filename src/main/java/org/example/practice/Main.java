@@ -1,16 +1,53 @@
 package org.example.practice;
 
+import org.example.practice.entity.Profile;
+import org.example.practice.entity.Student;
+import org.example.practice.service.ProfileService;
 import org.example.practice.service.StudentService;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class Main {
     static void main() {
-        mainCore();
-        mainLifecycle();
+        //mainCore();
+        //mainLifecycle();
+        mainOneToOne();
+    }
+
+    private static void mainOneToOne() {
+        AnnotationConfigApplicationContext applicationContext =
+                new AnnotationConfigApplicationContext("org.example.practice");
+
+        StudentService studentService = applicationContext.getBean(StudentService.class);
+        ProfileService profileService = applicationContext.getBean(ProfileService.class);
+
+        Student newStudent = new Student("Vasya", 22);
+        Student newStudent2 = new Student("Boba", 25);
+        Student newStudent3 = new Student("Vanya", 27);
+
+        studentService.saveStudent(newStudent);
+        studentService.saveStudent(newStudent2);
+        studentService.saveStudent(newStudent3);
+
+        Profile profile = new Profile("myBio", LocalDateTime.now(), newStudent);
+
+        profileService.saveProfile(profile);
+
+        profile = profileService.findById(1L);
+
+        profile = profileService.findByStudentId(1L);
+
+        newStudent = studentService.getById(1L);
+
+        profileService.deleteProfile(1L);
+        studentService.deleteStudent(1L);
+
+        System.out.println();
+
     }
 
     static void mainCore() {

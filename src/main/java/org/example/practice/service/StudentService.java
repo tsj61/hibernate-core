@@ -1,6 +1,7 @@
 package org.example.practice.service;
 
-import org.example.practice.Student;
+import org.example.practice.TransactionHelper;
+import org.example.practice.entity.Student;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,64 +13,50 @@ import java.util.List;
 public class StudentService {
 
     private final SessionFactory sessionFactory;
+    private final TransactionHelper transactionHelper;
 
     @Autowired
-    public StudentService(SessionFactory sessionFactory) {
+    public StudentService(
+            SessionFactory sessionFactory,
+            TransactionHelper transactionHelper
+    ) {
         this.sessionFactory = sessionFactory;
+        this.transactionHelper = transactionHelper;
     }
 
     public Student saveStudent(Student student) {
-        Session session = sessionFactory.openSession();
-
-        session.beginTransaction();
-        session.persist(student);
-        session.getTransaction().commit();
-
-        session.close();
-        return student;
+        return transactionHelper.executeInTransaction(session -> {
+            session.persist(student);
+            return student;
+        });
     }
 
     public void deleteStudent(Long id) {
-        Session session = sessionFactory.openSession();
-
-        session.beginTransaction();
-        Student studentForRemove = session.get(Student.class, id);
-        session.remove(studentForRemove);
-        session.getTransaction().commit();
-
-        session.close();
+        transactionHelper.executeInTransaction(session -> {
+            Student studentForRemove = session.get(Student.class, id);
+            session.remove(studentForRemove);
+        });
     }
 
     public Student getById(Long id) {
-        Session session = sessionFactory.openSession();
-
-        Student student = session.get(Student.class, id);
-
-        session.close();
-        return student;
+        try (Session session = sessionFactory.openSession()) {
+            return session.get(Student.class, id);
+        }
     }
 
     public List<Student> findAll() {
-        Session session = sessionFactory.openSession();
-
-        List<Student> students = session
-                .createQuery("select s from Student s", Student.class)
-                .list();
-
-        session.close();
-        return students;
+        try (Session session = sessionFactory.openSession()) {
+            return session
+                    .createQuery("select s from Student s", Student.class)
+                    .list();
+        }
     }
 
     public Student updateStudent(Student student) {
-        Session session = sessionFactory.openSession();
-
-        session.beginTransaction();
-        session.merge(student);
-        session.getTransaction().commit();
-
-        session.close();
-        return student;
+        return transactionHelper.executeInTransaction(session -> {
+            session.merge(student);
+            return student;
+        });
     }
-
 
 }
