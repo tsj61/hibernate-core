@@ -1,4 +1,4 @@
-package org.example.practice.core;
+package org.example.practice;
 
 import jakarta.persistence.*;
 

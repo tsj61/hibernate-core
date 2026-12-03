@@ -1,4 +1,4 @@
-package org.example.practice.core;
+package org.example.practice;
 
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;

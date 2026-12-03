@@ -1,6 +1,5 @@
-package org.example.homework.core;
+package org.example.homework;
 
-import org.example.practice.core.Student;
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

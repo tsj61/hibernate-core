@@ -1,4 +1,4 @@
-package org.example.homework.core;
+package org.example.homework;
 
 import jakarta.persistence.*;
 
