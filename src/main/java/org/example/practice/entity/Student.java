@@ -19,15 +19,21 @@ public class Student {
     @OneToOne(mappedBy = "student", cascade = CascadeType.REMOVE)
     private Profile profile;
 
+    @ManyToOne()
+    @JoinColumn(name = "group_id")
+    private Group group;
+
     public Student() {
     }
 
     public Student(
             String name,
-            Integer age
+            Integer age,
+            Group group
     ) {
         this.name = name;
         this.age = age;
+        this.group = group;
     }
 
     public Long getId() {
@@ -54,13 +60,12 @@ public class Student {
         this.age = age;
     }
 
-    @Override
-    public String toString() {
-        return "Student{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", age=" + age +
-                '}';
+    public Group getGroup() {
+        return group;
+    }
+
+    public void setGroup(Group group) {
+        this.group = group;
     }
 
     public Profile getProfile() {
@@ -69,5 +74,14 @@ public class Student {
 
     public void setProfile(Profile profile) {
         this.profile = profile;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", age=" + age +
+                '}';
     }
 }

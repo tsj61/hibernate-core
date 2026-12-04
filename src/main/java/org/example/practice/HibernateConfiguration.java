@@ -1,5 +1,6 @@
 package org.example.practice;
 
+import org.example.practice.entity.Group;
 import org.example.practice.entity.Profile;
 import org.example.practice.entity.Student;
 import org.hibernate.SessionFactory;
@@ -16,6 +17,7 @@ public class HibernateConfiguration {
         configuration
                 .addAnnotatedClass(Student.class)
                 .addAnnotatedClass(Profile.class)
+                .addAnnotatedClass(Group.class)
                 .setProperty("hibernate.connection.driver_class", "org.postgresql.Driver")
                 .setProperty("hibernate.connection.url", "jdbc:postgresql://localhost:5432/postgres")
                 .setProperty("hibernate.connection.username", "postgres")
