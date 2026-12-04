@@ -1,4 +1,4 @@
-package org.example.homework;
+package org.example.homework.one_to_one;
 
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
@@ -12,7 +12,8 @@ public class HibernateConfiguration {
         org.hibernate.cfg.Configuration configuration = new org.hibernate.cfg.Configuration();
 
         configuration
-                .addAnnotatedClass(Movie.class)
+                .addAnnotatedClass(User.class)
+                .addAnnotatedClass(UserProfile.class)
                 .setProperty("hibernate.connection.driver_class", "org.postgresql.Driver")
                 .setProperty("hibernate.connection.url", "jdbc:postgresql://localhost:5432/postgres")
                 .setProperty("hibernate.connection.username", "postgres")

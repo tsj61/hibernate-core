@@ -13,8 +13,8 @@ import java.util.List;
 
 public class Main {
     static void main() {
-        //mainCore();
-        //mainLifecycle();
+        mainCore();
+        mainLifecycle();
         mainOneToOne();
     }
 

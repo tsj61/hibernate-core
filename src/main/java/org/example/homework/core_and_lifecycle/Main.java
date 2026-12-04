@@ -1,4 +1,4 @@
-package org.example.homework;
+package org.example.homework.core_and_lifecycle;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -15,7 +15,7 @@ public class Main {
 
     static void mainCore() {
         AnnotationConfigApplicationContext applicationContext =
-                new AnnotationConfigApplicationContext("org.example.homework.core");
+                new AnnotationConfigApplicationContext("org.example.homework.core_and_lifecycle");
 
         SessionFactory sessionFactory = applicationContext.getBean(SessionFactory.class);
 
