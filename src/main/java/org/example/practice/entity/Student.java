@@ -2,6 +2,9 @@ package org.example.practice.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "students")
 public class Student {
@@ -22,6 +25,14 @@ public class Student {
     @ManyToOne()
     @JoinColumn(name = "group_id")
     private Group group;
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "student_courses",
+            joinColumns = @JoinColumn(name = "student_id", referencedColumnName = "id"),
+            inverseJoinColumns = @JoinColumn(name = "course_id", referencedColumnName = "id")
+    )
+    private List<Course> courses = new ArrayList<>();
 
     public Student() {
     }
@@ -74,6 +85,14 @@ public class Student {
 
     public void setProfile(Profile profile) {
         this.profile = profile;
+    }
+
+    public List<Course> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses;
     }
 
     @Override
